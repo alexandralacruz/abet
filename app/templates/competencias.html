@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <title>Competencias</title>
+</head>
+<body>
+    <div class = "container">
+        <h1>Competencias del curso</h1>
+        <h1>{{ course_name }}</h1>
+    </divdiv>
+    <div class="section">
+        <h2>Específicas</h2>
+        <ul>
+            {% for item in especificas %}
+                <li>{{ item }}</li>
+            {% else %}
+                <li>No hay competencias específicas.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Genéricas</h2>
+        <ul>
+            {% for item in genericas %}
+                <li>{{ item }}</li>
+            {% else %}
+                <li>No hay competencias genéricas</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>SaberPro</h2>
+        <ul>
+            {% for item in saberpro %}
+                <li>{{ item }}</li>
+            {% else %}
+                <li>No hay competencias SaberPro.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>ABET</h2>
+        <ul>
+            {% if abet %}
+                {% for item, data in abet.items() %}
+                    <li>{{ item }}: {{ data['description'] }}</li>
+                    <ul>
+                        {% for indicator in data['indicadores'] %}
+                            <li>{{indicator}}</li>
+                        {% endfor %}
+                    </ul>
+                {% endfor %}
+            {% else %}
+                <li>No hay competencias ABET.</li>
+            {% endif %}
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Dimensión</h2>
+        <ul>
+            {% for item in dimension %}
+                <li>{{ item }}</li>
+            {% else %}
+                <li>No hay dimensiones.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Enlace para regresar a la página principal -->
+    <div class="section">
+        <button type="button" onclick="window.location.href='{{ url_for('index') }}'">Buscar otro curso</button>
+    </div>
+</body>
+</html>

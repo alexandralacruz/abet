@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Competencias ABET</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Competencias ABET</h1>
+
+    {% if abet %}
+        <ul>
+        {% for outcome_id, data in abet.items() %}
+            <li>
+                <strong>{{ outcome_id }}</strong><br>
+                {{ data.description }}
+
+                <ul>
+                    {% for ind_id, ind_desc in data.indicadores.items() %}
+                        <li>
+                            <strong>{{ ind_id }}</strong> – {{ ind_desc }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No hay información ABET disponible.</p>
+    {% endif %}
+
+    <br>
+    <button onclick="window.location.href='{{ url_for('index') }}'">
+        Volver
+    </button>
+</div>
+
+</body>
+</html>

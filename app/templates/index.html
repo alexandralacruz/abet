@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Competency Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Encuentra las competencias y no te sientas perdido</h1>
+        <form method="POST" action="/get_competencies">
+            <label for="course_name">Escoge tu curso:</label>
+            <!-- <input type="text" id="course_name" name="course_name" placeholder="Enter course name" required> -->
+            <select id="course_name" name="course_name" required>
+                <!-- Opciones generadas dinámicamente desde el servidor -->
+                {% for course in courses %}
+                    <option value="{{ course['Codigo'] }}">{{ course['Asignatura'] }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" "class="btn-full"">Competencias</button>
+        </form>
+        <div style="margin-top: 20px;">
+            <button type="button" class="btn-full"
+                    onclick="window.location.href='{{ url_for('view_abet') }}'">
+                Ver competencias ABET
+            </button>
+        </div>
+
+    </div>
+
+</body>
+</html>

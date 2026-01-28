@@ -1,0 +1,169 @@
+/* Reset básico para eliminar márgenes y padding predeterminados */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilo global para el body */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* Estilo del header/banner */
+header {
+    background-color: #4CAF50;
+    color: white;
+    width: 100%;
+    padding: 20px 0;
+    text-align: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10; /* Asegura que el header esté por encima de otros contenidos */
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2em;
+}
+
+/* Estilo para el contenedor común (tanto en index como en competencias) */
+.container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 100px; /* Para dejar espacio para el banner */
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Estilo para los formularios y botones */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-weight: bold;
+}
+
+select, button {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Estilo para las secciones en la página de competencias */
+.section {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%; /* Sección se ajusta al 100% del contenedor */
+    max-width: 760px; /* Mantiene el ancho fijo (similar al contenedor) */
+    /* Altura mínima */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Se asegura de que el contenido se alinee al inicio */
+    gap: 10px; /* Espacio entre los elementos dentro de la sección */
+}
+
+.section h2 {
+    color: #4CAF50;
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+ul ul {
+    padding-left: 20px; /* Añadir un margen a la izquierda para las sublistas */
+}
+
+ul li {
+    font-size: 1.1em;
+    margin-bottom: 8px;
+}
+
+ul li:before {
+    content: "• ";
+    color: #4CAF50; /* Bullet green */
+}
+
+/* Ajustar las sublistas con una indentación aún mayor si es necesario */
+ul ul li {
+    margin-bottom: 5px; /* Espacio entre los elementos de la sublista */
+}
+
+/* Ajustar el estilo visual de las sublistas */
+ul ul ul {
+    padding-left: 20px; /* Añadir más margen a la izquierda si hay más sublistas */
+}
+
+/* Añadir sangrado o indentación a las listas anidadas */
+ul.sub-items {
+    margin-left: 20px; /* Desplaza las sublistas hacia la derecha */
+    list-style-type: square; /* Cambia el estilo de la lista a "cuadrado" */
+}
+
+ul.sub-items li {
+    margin-bottom: 5px; /* Espacio entre los elementos de la sublista */
+}
+
+/* Enlace para regresar a la página principal */
+a {
+    color: #4CAF50;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Estilos para dispositivos móviles */
+@media (max-width: 600px) {
+    .container {
+        width: 90%;
+    }
+
+    header h1 {
+        font-size: 1.5em;
+    }
+}
+
+.btn-full {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
